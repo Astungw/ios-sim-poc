@@ -52,7 +52,7 @@ jobs:
           xcrun simctl install "$DEV" "$APP"
           for c in P1 P2 P3; do
             SIMCTL_CHILD_POC_CASE=$c xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
-            sleep 8
+            sleep 25
             xcrun simctl io "$DEV" screenshot "$c.png" || true
             xcrun simctl terminate "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
             sleep 1
@@ -60,17 +60,19 @@ jobs:
           ls -la *.png || true
           echo "== P3 early/late =="
           SIMCTL_CHILD_POC_CASE=P3 xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
-          sleep 3
+          sleep 12
           xcrun simctl io "$DEV" screenshot P3_early.png || true
-          sleep 5
+          sleep 15
           xcrun simctl io "$DEV" screenshot P3_late.png || true
           xcrun simctl terminate "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
           echo "== P1 video =="
           xcrun simctl io "$DEV" recordVideo --codec=h264 P1_screen.mp4 &
           REC=$!
           sleep 2
-          SIMCTL_CHILD_POC_CASE=P1 xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
-          sleep 10
+          SIMCTL_CHILD_POC_CASE=P1d xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+          sleep 25
+          xcrun simctl io "$DEV" screenshot P1d.png || true
+          sleep 5
           kill -INT $REC 2>/dev/null || true
           sleep 2
           ls -la P1_screen.mp4 || true
@@ -104,4 +106,5 @@ jobs:
             P3_early.png
             P3_late.png
             P1_screen.mp4
+            P1d.png
 # retrigger
