@@ -45,6 +45,7 @@ jobs:
           echo "DEV=$DEV"
           xcrun simctl boot "$DEV" || true
           xcrun simctl bootstatus "$DEV" -b || true
+          xcrun simctl ui "$DEV" appearance light || true
           mkdir -p "$APP/Frameworks"
           cp -R build/Build/Products/Debug-iphonesimulator/*.framework "$APP/Frameworks/" 2>/dev/null || true
           ls build/Build/Products/Debug-iphonesimulator/ | head -30 || true
