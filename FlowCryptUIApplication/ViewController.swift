@@ -59,6 +59,11 @@ Internal error: could not parse MsgBlock. Please report this error to us.
         node.delegate = self
         node.dataSource = self
         node.reloadData()
+        for i in 1 ... 6 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 3) { [weak self] in
+                self?.node.reloadData()
+            }
+        }
     }
 }
 
