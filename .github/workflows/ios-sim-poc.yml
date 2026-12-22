@@ -65,6 +65,11 @@ jobs:
           sleep 15
           xcrun simctl io "$DEV" screenshot P3_late.png || true
           xcrun simctl terminate "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+          echo "== P1f (P1 html without the meta tag, to show the form) =="
+          SIMCTL_CHILD_POC_CASE=P1f xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+          sleep 25
+          xcrun simctl io "$DEV" screenshot P1f.png || true
+          xcrun simctl terminate "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
           echo "== P1 video =="
           xcrun simctl io "$DEV" recordVideo --codec=h264 P1_screen.mp4 &
           REC=$!
@@ -107,4 +112,5 @@ jobs:
             P3_late.png
             P1_screen.mp4
             P1d.png
+            P1f.png
 # retrigger
